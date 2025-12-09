@@ -1,5 +1,6 @@
 {
   "name": "htwd_noten_server",
+  "version": "0.0.1",
   "module": "index.ts",
   "type": "module",
   "private": true,
@@ -8,5 +9,8 @@
   },
   "peerDependencies": {
     "typescript": "^5"
+  },
+  "dependencies": {
+    "cheerio": "^1.1.2"
   }
 }
