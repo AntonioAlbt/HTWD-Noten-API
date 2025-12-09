@@ -53,8 +53,8 @@ function extractInt(string: string) {
 
 const server = Bun.serve({
     routes: {
-        "/": () => {
-            return new Response(Bun.file("index.html"));
+        "/": async () => {
+            return new Response((await Bun.file("index.html").text()).replaceAll("{{VERSION}}", packageJson.version));
         },
         "/noten": async (request, server) => {
             if (request.method != "GET") return new Response("method not allowed", { status: 405 });
@@ -65,7 +65,7 @@ const server = Bun.serve({
 
             if (!login || !password) {
                 if (checkBrowserHeaders(request)) {
-                    return new Response(Bun.file("index.html"));
+                    return new Response((await Bun.file("index.html").text()).replaceAll("{{VERSION}}", packageJson.version));
                 } else {
                     return new Response(JSON.stringify({ error: "login or password missing" }), { status: 400, headers: { "content-type": "application/json" } });
                 }
